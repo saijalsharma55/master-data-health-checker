@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Master Data Health Checker</title>
+<meta name="claude:search" content="A material master data quality tool for supply chain teams, with FMCG and automotive spare-parts samples. Upload an SAP-style CSV of materials and it scores data health, fixes safe formatting issues automatically, and queues duplicates, missing fields and suspicious values for a person to approve. It shows the business impact (false reorders, stockout risk) and exports a clean file. Similar to a data quality checker or MDM cleansing tool.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: precise, calm, operational — a tool a planner trusts.
+   IDEA: a calibrated gauge on an instrument panel: data health read off one long scale.
+   PICTURE: the full-width 0–100 health scale with before/now markers.
+   COLOUR and TYPE: aluminium #e9eaec, black ink, orange #ff4f00 pointer; Geist 500 + Geist.
+   LAYOUT: readout above the scale, impact rows below, then the review queue and export. */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#f6f6f7,#1d1f22);--ink:light-dark(#111214,#ececee);--mute:light-dark(#5d6168,#9a9ea6);--rule:light-dark(#c9cbcf,#33363b);--acc:#ff4f00;--ok:light-dark(#1d7a4a,#4cc38a);--warn:light-dark(#b3261e,#ff7a70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:500;font-size:clamp(30px,4.4vw,48px);line-height:1.05;margin:0;text-wrap:balance}
+h2{font-weight:500;font-size:24px;margin:0 0 6px}.sub{color:var(--mute);margin:6px 0 0;max-width:68ch}
+button,.btn{font:500 15px Geist,sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button.ghost,.btn.ghost{background:transparent;color:var(--ink)}button:focus-visible,input:focus-visible,label.btn:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+input[type=text]{font:16px Geist,sans-serif;min-height:40px;padding:0 10px;border:1px solid var(--rule);border-radius:6px;background:var(--panel);color:var(--ink);width:9em}
+.num{font-family:"Geist Mono",monospace;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
+.actions{display:flex;flex-wrap:wrap;gap:10px}.actions input[type=file]{position:absolute;opacity:0;width:1px}
+.btn{display:inline-flex;align-items:center}
+.status{margin-top:14px;color:var(--mute);font-size:14px}
+</style>
+<header class="band"><div class="wrap top">
+  <div><h1>Material master health check</h1>
+  <p class="sub">Upload an SAP-style material list. Safe formatting is fixed automatically; duplicates, gaps and suspicious values wait for your approval.</p></div>
+  <div class="actions">
+    <button id="loadSample" data-f="sample.csv" data-n="FMCG (food and drink)">FMCG sample</button>
+    <button id="loadAuto" class="ghost" data-f="sample-automotive.csv" data-n="automotive spare parts">Automotive sample</button>
+    <label class="btn ghost">Upload CSV<input type="file" id="file" accept=".csv,text/csv"></label>
+  </div>
+</div><div class="wrap status" id="status">Expected columns: Material_No, Description, Material_Group, Base_Unit, Net_Weight_KG, Gross_Weight_KG, EAN, Shelf_Life_Days, Supplier, Price_EUR, Lead_Time_Days, Stock, Reorder_Point, Plant.</div></header>
+
+<style>
+.gauge{background:var(--panel);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.readout{display:flex;flex-wrap:wrap;gap:8px 48px;align-items:baseline}
+.big{font:500 clamp(56px,10vw,120px)/1 "Geist Mono",monospace;letter-spacing:-.03em}
+.money{font:500 clamp(28px,4vw,44px)/1.1 "Geist Mono",monospace;color:var(--warn)}.money small{display:block;font:15px Geist,sans-serif;color:var(--mute);margin-top:4px}
+.big small{font-size:.35em;color:var(--mute);margin-left:4px}.from{color:var(--mute);font-size:18px}
+.scale{position:relative;height:96px;margin-top:28px}
+.track{position:absolute;left:0;right:0;top:40px;height:4px;background:var(--ink)}
+.zone{position:absolute;top:34px;height:16px;opacity:.18}
+.tick{position:absolute;top:28px;width:1px;height:28px;background:var(--ink)}.tick.s{top:34px;height:16px}
+.tl{position:absolute;top:62px;transform:translateX(-50%);font:13px "Geist Mono",monospace;color:var(--mute)}
+.mk{position:absolute;top:0;transform:translateX(-50%);transition:left .9s cubic-bezier(.2,.7,.2,1);text-align:center;white-space:nowrap;font-size:13px}
+.mk i{display:block;width:0;height:0;margin:2px auto 0;border:9px solid transparent;border-top:16px solid var(--acc);border-bottom:0}
+.mk.b{color:var(--mute)}.mk.b i{border-top-color:var(--mute)}
+.counts{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:20px;color:var(--mute);font-size:15px}.counts b{color:var(--ink);font-weight:500}
+.sample-note{font-size:13px;color:var(--mute);margin-top:10px}
+@media(max-width:520px){.tick.s,.tl.s{display:none}}
+</style>
+<section class="band gauge" id="gauge"><div class="wrap">
+  <div class="readout"><div class="big num" id="score">–<small>%</small></div><div class="money" id="money" hidden></div><div class="from" id="fromTxt">Load a file to read the health of your master data.</div></div>
+  <div class="scale" id="scale">
+    <div class="zone" style="left:0;width:60%;background:var(--warn)"></div><div class="zone" style="left:60%;width:25%;background:var(--acc)"></div><div class="zone" style="left:85%;width:15%;background:var(--ok)"></div>
+    <div class="track"></div><div id="ticks"></div>
+    <div class="mk b" id="mkB" style="left:0;display:none">before<i></i></div>
+    <div class="mk" id="mkN" style="left:0;display:none">now<i></i></div>
+  </div>
+  <div class="counts" id="counts"></div>
+  <div class="sample-note" id="sampleNote" hidden></div>
+</div></section>
+
+<style>
+.impact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:0 40px;margin-top:18px}
+.row{padding:16px 0;border-top:1px solid var(--rule)}.row .v{font:500 30px/1.1 "Geist Mono",monospace}
+.row .v.bad{color:var(--warn)}.row .v.good{color:var(--ok)}.row p{margin:4px 0 0;color:var(--mute);font-size:15px}.row h3{font-size:16px;font-weight:500;margin:6px 0 0}
+</style>
+<section class="band" id="impactBand" hidden><div class="wrap">
+  <h2>What this data does to the supply chain</h2>
+  <p class="sub">Each problem translated into what planners, buyers and the warehouse would feel. Order values are estimates (one reorder-point quantity × unit price).</p>
+  <div class="impact" id="impact"></div>
+</div></section>
+
+<style>
+.fixed{columns:2 280px;gap:40px;margin:14px 0 0;padding:0;list-style:none}.fixed li{padding:8px 0;border-top:1px solid var(--rule);break-inside:avoid}
+.fixed .num{float:right;color:var(--ok)}
+</style>
+<section class="band" id="autoBand" hidden style="padding-top:0"><div class="wrap">
+  <h2>Level 1 · fixed automatically</h2>
+  <p class="sub">Formatting only. These changes cannot alter what a material is, so no approval is needed.</p>
+  <ul class="fixed" id="fixed"></ul>
+</div></section>
+
+<style>
+details.q{border-top:1px solid var(--ink);padding:4px 0}details.q:last-of-type{border-bottom:1px solid var(--ink)}
+details.q>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;padding:14px 0;font-size:18px;font-weight:500}
+details.q>summary::after{content:"+";font-family:"Geist Mono",monospace}details.q[open]>summary::after{content:"–"}
+.qn{font-family:"Geist Mono",monospace;color:var(--acc);margin-left:auto}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 20px;align-items:center;padding:12px 0;border-top:1px dashed var(--rule)}
+.item .why{color:var(--mute);font-size:14px}.item .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.item .ctl button{min-height:40px;padding:0 14px}.dupl{font-size:14px;margin-top:4px}.dupl div{font-family:"Geist Mono",monospace;font-size:13px}
+.done{color:var(--ok);font-size:14px}.empty{color:var(--mute);padding:12px 0}
+@media(max-width:600px){.item{grid-template-columns:1fr}}
+</style>
+<section class="band" id="reviewBand" hidden style="padding-top:0"><div class="wrap">
+  <h2>Level 2 · waiting for a person</h2>
+  <p class="sub">The tool suggests; you decide. Merging records, filling prices or setting reorder points changes what gets ordered, so a human approves each one.</p>
+  <div id="queue" style="margin-top:14px"></div>
+</div></section>
+
+<style>.exp{background:var(--ink);color:var(--bg)}.exp .sub{color:inherit;opacity:.75}.exp button{background:var(--acc);border-color:var(--acc);color:#111}.exp button.ghost{background:transparent;color:var(--bg);border-color:var(--bg)}#expMsg{margin-top:12px;font-size:14px;opacity:.8}</style>
+<section class="band exp" id="expBand" hidden><div class="wrap top">
+  <div><h2>Export</h2><p class="sub">The clean file keeps your columns in the same order. The change log lists every fix and who approved it (auto or you).</p></div>
+  <div class="actions"><button id="dlClean">Download clean CSV</button><button class="ghost" id="dlLog">Download change log</button><button class="ghost" id="cpClean">Copy clean CSV</button></div>
+</div><div class="wrap" id="expMsg"></div></section>
+
+<footer class="band" style="font-size:14px;color:var(--mute)"><div class="wrap">Built by Saijal Sharma, with AI assistance for the code · Sample data is synthetic · Your file stays in your browser and is never uploaded.</div></footer>
+
+<script>
+{
+const COLS=["Material_No","Description","Material_Group","Base_Unit","Net_Weight_KG","Gross_Weight_KG","EAN","Shelf_Life_Days","Supplier","Price_EUR","Lead_Time_Days","Stock","Reorder_Point","Plant"];
+const NEEDED=["Gross_Weight_KG","Price_EUR","Supplier","Lead_Time_Days","Shelf_Life_Days","EAN"];
+const LABEL={Gross_Weight_KG:"Gross weight",Price_EUR:"Price",Supplier:"Supplier",Lead_Time_Days:"Lead time",Shelf_Life_Days:"Shelf life",EAN:"EAN barcode",Reorder_Point:"Reorder point",Stock:"Stock"};
+const UNITS={PCS:"PC",PIECES:"PC",PIECE:"PC",PZ:"PC",EA:"PC",EACH:"PC",PC:"PC",KGS:"KG",KG:"KG",CASE:"CS",CS:"CS",L:"L",LT:"L",SET:"SET"};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const num=v=>v===""||v==null||isNaN(+v)?null:+v;
+const eur=v=>"€"+Math.round(v).toLocaleString("en-GB");
+let money=0,rows=[],cols=COLS,beforeScore=null,log=[],ignored=new Set(),isSample=false;
+
+function parseCSV(t){const out=[];let r=[],f="",q=false;t=t.replace(/^﻿/,"");
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c=='"')q=true;else if(c==","){r.push(f);f=""}else if(c=="\n"||c=="\r"){if(c=="\r"&&t[i+1]=="\n")i++;r.push(f);f="";if(r.some(x=>x!==""))out.push(r);r=[]}else f+=c}
+  r.push(f);if(r.some(x=>x!==""))out.push(r);return out}
+const toCSV=(cs,rs)=>[cs.join(","),...rs.map(r=>cs.map(c=>{const v=String(r[c]??"");return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(","))].join("\n");
+
+const eanOk=e=>{if(!/^\d{13}$/.test(e))return false;let s=0;for(let i=0;i<12;i++)s+=+e[i]*(i%2?3:1);return (10-s%10)%10==+e[12]};
+const packQty=d=>{const m=/\bX(\d+)\b/.exec(d);return m?+m[1]:1};
+const normDesc=d=>d.toUpperCase().replace(/\s+/g," ").trim().replace(/(\d+)\s*GR?\b/g,"$1G").replace(/(\d+)\s*ML\b/g,"$1ML")
+  .replace(/\bCLASSICO\b/g,"CLASSIC").replace(/\bBIO\b/g,"ORGANIC").replace(/\bPREM\.?(?=\s|$)/g,"PREMIUM").replace(/\bX\s+(\d+)\b/g,"X$1").replace(/\s+NEW$/,"").trim();
+const median=a=>{a=a.filter(x=>x!=null).sort((x,y)=>x-y);return a.length?a[a.length>>1]:null};
+
+function load(text,name){
+  const g=parseCSV(text);if(g.length<2){$("status").textContent="That file has no rows.";return}
+  cols=g[0].map(h=>h.trim());const miss=COLS.filter(c=>!cols.includes(c));
+  if(miss.length){$("status").textContent="Missing columns: "+miss.join(", ")+". Rename them to match the expected headers and try again.";return}
+  rows=g.slice(1).map(r=>Object.fromEntries(cols.map((c,i)=>[c,(r[i]??"")])));
+  log=[];ignored=new Set();beforeScore=score(analyze().issues);
+  autoFix();$("status").textContent=`Loaded ${rows.length} materials from ${name}.`;
+  $("sampleNote").hidden=!isSample;["impactBand","autoBand","reviewBand","expBand"].forEach(i=>$(i).hidden=false);render();
+}
+
+function autoFix(){const c={sp:0,cs:0,un:0,tr:0};
+  for(const r of rows){
+    const d0=r.Description,d1=d0.replace(/\s+/g," ").trim();if(d1!==d0){c.sp++;}
+    const d2=d1.toUpperCase();if(d2!==d1)c.cs++;
+    if(d2!==d0){log.push([r.Material_No,"Description",d0,d2,"auto"]);r.Description=d2}
+    const u=r.Base_Unit.trim(),k=UNITS[u.toUpperCase()];if(k&&k!==r.Base_Unit){log.push([r.Material_No,"Base_Unit",r.Base_Unit,k,"auto"]);r.Base_Unit=k;c.un++}
+    for(const f of cols){if(f==="Description")continue;const t=String(r[f]).trim();if(t!==r[f]){r[f]=t;c.tr++}}
+  }
+  $("fixed").innerHTML=[["Extra spaces removed from descriptions",c.sp],["Descriptions set to one case (CAPITALS)",c.cs],["Units of measure standardised (pcs, Pz, EA → PC)",c.un],["Stray spaces trimmed in other fields",c.tr]]
+    .map(([t,n])=>`<li>${t}<span class="num">${n}</span></li>`).join("");
+}
+
+function analyze(){
+  const issues=[],byMat={},groups={};
+  const ratio={},ppu={},slHas={},slTot={},fam=d=>normDesc(d).replace(/\bX\d+\b/g,"").split(" ").slice(0,2).join(" ");
+  for(const r of rows){const lt=num(r.Lead_Time_Days),rp=num(r.Reorder_Point),p=num(r.Price_EUR);
+    if(lt&&rp!=null)(ratio[r.Material_Group]??=[]).push(rp/lt);if(p!=null)(ppu[fam(r.Description)]??=[]).push(p/packQty(normDesc(r.Description)));slTot[r.Material_Group]=(slTot[r.Material_Group]||0)+1;if(String(r.Shelf_Life_Days).trim()!=="")slHas[r.Material_Group]=(slHas[r.Material_Group]||0)+1}
+  const medR={},medP={};for(const k in ratio)medR[k]=median(ratio[k]);for(const k in ppu)if(ppu[k].length>=3)medP[k]=median(ppu[k]);const gp={},medG={};for(const r of rows){const p=num(r.Price_EUR);if(p!=null)(gp[r.Material_Group]??=[]).push(p/packQty(normDesc(r.Description)))}for(const k in gp)medG[k]=median(gp[k]);
+  for(const r of rows){const key=r.Material_Group+"|"+normDesc(r.Description);(groups[key]??=[]).push(r)}
+  const dups=Object.entries(groups).filter(([k,g])=>g.length>1&&!ignored.has(k));
+  for(const [k,g] of dups)issues.push({type:"dup",key:k,g,mats:g.map(r=>r.Material_No)});
+  for(const r of rows){const m=r.Material_No;
+    if(r.Description!==r.Description.replace(/\s+/g," ").trim().toUpperCase()||(UNITS[r.Base_Unit.trim().toUpperCase()]||r.Base_Unit)!==r.Base_Unit)issues.push({type:"fmt",m,r});
+    for(const f of NEEDED)if(String(r[f]).trim()===""&&!(f==="Shelf_Life_Days"&&(slHas[r.Material_Group]||0)<slTot[r.Material_Group]/2)&&!(f==="EAN"&&dups.some(([,g])=>g.includes(r))))issues.push({type:"miss",m,f,r});
+    if(r.EAN!==""&&!eanOk(r.EAN))issues.push({type:"ean",m,f:"EAN",r});
+    const n=num(r.Net_Weight_KG),gw=num(r.Gross_Weight_KG);if(n!=null&&gw!=null&&gw<n)issues.push({type:"wt",m,f:"Gross_Weight_KG",r});
+    const s=num(r.Stock);if(s!=null&&s<0)issues.push({type:"neg",m,f:"Stock",r});
+    if(String(r.Reorder_Point).trim()===""){const lt=num(r.Lead_Time_Days),md=medR[r.Material_Group];issues.push({type:"rop",m,f:"Reorder_Point",r,sug:lt&&md?Math.round(md*lt):""})}
+    const p=num(r.Price_EUR),mp=medP[fam(r.Description)]??medG[r.Material_Group];if(p!=null&&mp&&p/packQty(normDesc(r.Description))>mp*10)issues.push({type:"price",m,f:"Price_EUR",r,sug:(p/100).toFixed(2)});
+  }
+  return {issues,dups};
+}
+function score(issues){const bad=new Set();for(const i of issues)(i.type==="dup"?i.mats:[i.m]).forEach(x=>bad.add(x));return rows.length?Math.round(100*(rows.length-bad.size)/rows.length):0}
+
+function impact(issues,dups){
+  let fake=0,fakeVal=0,hidden=0;money=0;
+  for(const [,g] of dups){const rp=num(g.find(r=>num(r.Reorder_Point)!=null)?.Reorder_Point),tot=g.reduce((a,r)=>a+(num(r.Stock)||0),0),pr=num(g.find(r=>num(r.Price_EUR)!=null)?.Price_EUR)||0;
+    if(rp!=null&&g.some(r=>(num(r.Stock)??0)<rp)&&tot>=rp){fake++;fakeVal+=rp*pr}hidden+=g.length-1}
+  money=fakeVal;
+  const c=t=>issues.filter(i=>i.type===t).length,cm=f=>issues.filter(i=>i.type==="miss"&&i.f===f).length;
+  const inflated=issues.filter(i=>i.type==="price").reduce((a,i)=>a+Math.max(0,num(i.r.Stock)||0)*(num(i.r.Price_EUR)-num(i.sug)),0);
+  return [
+    [fake,"False reorders from duplicates",`Stock is split across ${hidden} duplicate codes. ${fake} items look short and would trigger an order nobody needs (≈ ${eur(fakeVal)}), building excess stock.`],
+    [c("rop"),"Silent stockout risk","No reorder point means the system never raises an order. The shelf empties with no warning."],
+    [cm("Lead_Time_Days"),"Items MRP cannot schedule","Without lead time, planning cannot tell when to order. Buyers fall back on guesswork and rush orders."],
+    [cm("Gross_Weight_KG")+c("wt"),"Wrong transport planning","Missing or impossible weights break truck loading, pallet build and freight cost calculations."],
+    [cm("Shelf_Life_Days"),"Expiry not controlled","Without shelf life the warehouse cannot pick first-expiry-first-out. Perishable stock (food, rubber, batteries) ends up written off."],
+    [Math.round(inflated),"Stock value overstated","Decimal errors in price inflate the inventory value finance reports (€). Every purchase order using that price is wrong too."],
+    [cm("Price_EUR")+cm("Supplier"),"Purchase orders blocked","A PO cannot be created without a price and a supplier. These items stop procurement until someone fills them."],
+    [c("ean")+cm("EAN"),"Barcodes that fail at the till or dock","A wrong check digit means scanners reject the item at goods receipt or at the retailer."],
+  ];
+}
+
+function render(){
+  const {issues,dups}=analyze(),now=score(issues);
+  $("score").innerHTML=now+"<small>%</small>";
+  $("fromTxt").innerHTML=`healthy records<br>started at <b class="num">${beforeScore}%</b> · ${issues.filter(i=>i.type!=="fmt").length} open issues`;
+  const mb=$("mkB"),mn=$("mkN");mb.style.display=mn.style.display="block";mb.style.left=beforeScore+"%";requestAnimationFrame(()=>mn.style.left=now+"%");
+  const open=new Set();issues.forEach(i=>(i.type==="dup"?i.mats:[i.m]).forEach(x=>open.add(x)));
+  $("counts").innerHTML=`<span><b class="num">${rows.length}</b> materials</span><span><b class="num">${rows.length-open.size}</b> clean</span><span><b class="num">${log.filter(l=>l[4]==="auto").length}</b> auto-fixes</span><span><b class="num">${log.filter(l=>l[4]==="approved").length}</b> approved by you</span>`;
+  const imp=impact(issues,dups);$("money").hidden=false;$("money").innerHTML=`≈ ${eur(money)}<small>in orders nobody needed, caused by duplicate codes</small>`;
+  $("impact").innerHTML=imp.map(([v,h,p],i)=>`<div class="row"><div class="v num ${v?"bad":"good"}">${i==5?eur(v):v}</div><h3>${h}</h3><p>${esc(p)}</p></div>`).join("");
+  const sec=[["dup","Duplicates to merge","Same product under two codes. Merge keeps the first code, adds the stock together and fills gaps."],
+    ["rop","Reorder points to set","Suggested from similar items: (reorder point ÷ lead time of the group) × this item's lead time."],
+    ["price","Prices that look 100× too high","Price per piece is over 10× the median of similar products: likely a decimal error."],
+    ["miss","Missing data to request","Ask the supplier or the owning team, then type the value."],
+    ["ean","Invalid EAN barcodes","The 13th digit does not match the check-digit calculation."],
+    ["wt","Gross weight below net weight","Packaging cannot weigh less than nothing; one of the two is wrong."],
+    ["neg","Negative stock","Physical stock cannot be below zero. Do a cycle count and enter the counted quantity."]];
+  $("queue").innerHTML=sec.map(([t,h,p])=>{const list=issues.filter(i=>i.type===t);
+    return `<details class="q" ${t==="dup"?"open":""}><summary>${h}<span class="qn">${list.length}</span></summary><p class="sub" style="margin:0 0 6px">${p}</p>${list.length?list.slice(0,150).map(i=>itemHTML(i)).join(""):'<div class="empty">Nothing left here.</div>'}${list.length>150?`<div class="empty">Showing 150 of ${list.length}.</div>`:""}</details>`}).join("");
+}
+function itemHTML(i){
+  if(i.type==="dup"){const g=i.g,a=g[0],b=g[1],same=(x,y)=>x!==""&&y!==""&&x===y,pa=num(a.Price_EUR),pb=num(b.Price_EUR);
+    const ev=[["Same product group",true],["Same supplier",same(a.Supplier,b.Supplier)],["Same net weight",same(a.Net_Weight_KG,b.Net_Weight_KG)],["Same EAN barcode",same(a.EAN,b.EAN)],["Price within 20%",pa!=null&&pb!=null&&Math.abs(pa-pb)<=0.2*Math.max(pa,pb)]];
+    const hit=ev.filter(e=>e[1]).length;
+    return `<div class="item"><div><b>${esc(normDesc(a.Description))}</b> <span class="why">· evidence ${hit}/5 ${hit>=4?"→ strong match":hit>=3?"→ likely, check SAP":"→ weak, ask the owner"}</span>
+    <div class="dupl">${g.map(r=>`<div>${esc(r.Material_No)} · ${esc(r.Supplier||"no supplier")} · net ${esc(r.Net_Weight_KG)} kg · €${esc(r.Price_EUR||"–")} · EAN ${esc(r.EAN||"missing")} · stock ${esc(r.Stock)} · ROP ${esc(r.Reorder_Point||"–")} · ${esc(r.Plant)}</div>`).join("")}</div>
+    <div class="why">${ev.map(e=>(e[1]?"✓ ":"✗ ")+e[0]).join(" &nbsp; ")}</div></div>
+    <div class="ctl"><button data-act="merge" data-key="${esc(i.key)}">Merge</button><button class="ghost" data-act="keep" data-key="${esc(i.key)}">Not a duplicate</button></div></div>`}
+  const r=i.r,why={miss:`${LABEL[i.f]} is empty`,ean:`EAN ${esc(r.EAN)} fails the check`,wt:`Net ${esc(r.Net_Weight_KG)} kg, gross ${esc(r.Gross_Weight_KG)} kg`,neg:`Stock shows ${esc(r.Stock)}`,rop:`Lead time ${esc(r.Lead_Time_Days||"missing")} days`+(i.sug===""?" · set lead time first":""),price:`Price €${esc(r.Price_EUR)}`}[i.type];
+  return `<div class="item"><div><b>${esc(r.Material_No)}</b> ${esc(r.Description)}<div class="why">${why}</div></div>
+    <div class="ctl"><input type="text" inputmode="${i.f==="Supplier"?"text":"decimal"}" aria-label="${esc(LABEL[i.f])} for ${esc(r.Material_No)}" value="${esc(i.sug??"")}" placeholder="${esc(LABEL[i.f])}"><button data-act="set" data-m="${esc(r.Material_No)}" data-f="${i.f}">${i.sug!=null&&i.sug!==""?"Approve":"Save"}</button></div></div>`}
+
+$("queue").addEventListener("click",e=>{const b=e.target.closest("button[data-act]");if(!b)return;const a=b.dataset.act;
+  if(a==="keep"){ignored.add(b.dataset.key);log.push(["(group)","Duplicate check",b.dataset.key,"kept separate","approved"])}
+  if(a==="merge"){const {dups}=analyze(),g=dups.find(([k])=>k===b.dataset.key)?.[1];if(!g)return;
+    const [m,...rest]=[...g].sort((x,y)=>x.Material_No.localeCompare(y.Material_No));
+    for(const r of rest){for(const f of cols)if(String(m[f]).trim()===""&&String(r[f]).trim()!==""){log.push([m.Material_No,f,"",r[f],"approved"]);m[f]=r[f]}
+      const s=(num(m.Stock)||0)+(num(r.Stock)||0);log.push([m.Material_No,"Stock",m.Stock,String(s),"approved"]);m.Stock=String(s);
+      log.push([r.Material_No,"(record)","exists","merged into "+m.Material_No,"approved"]);rows.splice(rows.indexOf(r),1)}}
+  if(a==="set"){const v=b.previousElementSibling.value.trim();if(!v){b.previousElementSibling.focus();return}
+    const inp=b.previousElementSibling;inp.setCustomValidity("");
+    if(b.dataset.f==="EAN"&&!eanOk(v)){inp.setCustomValidity("Not a valid EAN-13 (check digit fails)");inp.reportValidity();return}
+    if(b.dataset.f!=="Supplier"&&b.dataset.f!=="EAN"&&(num(v.replace(",","."))==null||num(v.replace(",","."))<0)){inp.setCustomValidity("Enter a number of 0 or more");inp.reportValidity();return}
+    const val=b.dataset.f==="Supplier"||b.dataset.f==="EAN"?v:String(num(v.replace(",",".")));const r=rows.find(x=>x.Material_No===b.dataset.m);log.push([r.Material_No,b.dataset.f,r[b.dataset.f],val,"approved"]);r[b.dataset.f]=val}
+  const openSecs=[...document.querySelectorAll("details.q")].map(d=>d.open);render();document.querySelectorAll("details.q").forEach((d,i)=>d.open=openSecs[i]);
+});
+
+async function save(filename,data){
+  try{const d=window.claude?.use?await window.claude.use("downloads"):null;if(d){await d.save({filename,data});$("expMsg").textContent="Saved "+filename+".";return}}catch(e){$("expMsg").textContent="Download was not completed. Use Copy instead.";return}
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"text/csv"}));a.download=filename;a.click();$("expMsg").textContent="If nothing downloaded, use Copy clean CSV.";
+}
+const logCSV=()=>toCSV(["Material_No","Field","Old_Value","New_Value","Decided_By"],log.map(l=>({Material_No:l[0],Field:l[1],Old_Value:l[2],New_Value:l[3],Decided_By:l[4]})));
+$("dlClean").onclick=()=>save("material_master_clean.csv",toCSV(cols,rows));
+$("dlLog").onclick=()=>save("change_log.csv",logCSV());
+$("cpClean").onclick=async()=>{try{await navigator.clipboard.writeText(toCSV(cols,rows));$("expMsg").textContent="Clean CSV copied. Paste it into Excel or a text file."}catch(e){$("expMsg").textContent="Copy was blocked by the browser."}};
+
+for(const b of [$("loadSample"),$("loadAuto")])b.onclick=async()=>{$("status").textContent="Loading sample…";try{const t=await (await fetch(b.dataset.f)).text();isSample=true;load(t,"the "+b.dataset.n+" sample");$("sampleNote").textContent="Sample data: 500 invented "+b.dataset.n+" materials with planted errors, for demonstration."}catch(e){$("status").textContent="Could not load the sample here. Upload the CSV instead."}};
+$("file").onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{isSample=false;load(rd.result,f.name)};rd.readAsText(f)};
+$("ticks").innerHTML=[0,10,20,30,40,50,60,70,80,90,100].map(v=>{const s=v%50?" s":"";return `<div class="tick${s}" style="left:${v}%"></div><div class="tl${s}" style="left:${v}%">${v}</div>`}).join("");
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+Material_No,Error_Type,Detail
+MAT-103297,DUPLICATE,Duplicate of MAT-100861 (ESPRESSO GROUND FAMILY PACK 500G X6); stock split 815+815
+MAT-103304,DUPLICATE,Duplicate of MAT-101855 (CHOCOLATE CHIP COOKIES CLASSIC 300G); stock split 1789+1788
+MAT-103311,DUPLICATE,Duplicate of MAT-102744 (ESPRESSO GROUND FAMILY PACK 500G); stock split 1289+1289
+MAT-103318,DUPLICATE,Duplicate of MAT-102870 (PENNE RIGATE CLASSIC 500G X12); stock split 419+418
+MAT-103325,DUPLICATE,Duplicate of MAT-103262 (ICED TEA PEACH FAMILY PACK 1500ML); stock split 416+416
+MAT-103332,DUPLICATE,Duplicate of MAT-102198 (HAZELNUT SPREAD ORGANIC 400G); stock split 165+165
+MAT-103339,DUPLICATE,Duplicate of MAT-102898 (TOMATO PASSATA 500G); stock split 1858+1858
+MAT-103346,DUPLICATE,Duplicate of MAT-102492 (SHORTBREAD COOKIES CLASSIC 700G X6); stock split 84+83
+MAT-103353,DUPLICATE,Duplicate of MAT-102457 (COFFEE CAPSULES X10 PREMIUM 55G X12); stock split 110+110
+MAT-103360,DUPLICATE,Duplicate of MAT-100980 (PENNE RIGATE PREMIUM 1000G X12); stock split 355+354
+MAT-103367,DUPLICATE,Duplicate of MAT-101022 (PARMESAN GRATED 200G); stock split 307+307
+MAT-103374,DUPLICATE,Duplicate of MAT-102331 (EXTRA VIRGIN OLIVE OIL 500ML X6); stock split 1216+1216
+MAT-103381,DUPLICATE,Duplicate of MAT-102667 (COFFEE CAPSULES X10 FAMILY PACK 55G X6); stock split 436+436
+MAT-103388,DUPLICATE,Duplicate of MAT-101911 (SUNFLOWER OIL CLASSIC 1000ML); stock split 1010+1010
+MAT-103395,DUPLICATE,Duplicate of MAT-102905 (BALSAMIC VINEGAR FAMILY PACK 250ML X12); stock split 226+226
+MAT-103402,DUPLICATE,Duplicate of MAT-100966 (TAGLIATELLE EGG FAMILY PACK 500G); stock split 48+48
+MAT-103409,DUPLICATE,Duplicate of MAT-101484 (TOMATO PASSATA CLASSIC 500G); stock split 214+213
+MAT-103416,DUPLICATE,Duplicate of MAT-100679 (PENNE RIGATE PREMIUM 500G X6); stock split 118+117
+MAT-103423,DUPLICATE,Duplicate of MAT-103059 (PESTO GENOVESE 190G X6); stock split 566+566
+MAT-103430,DUPLICATE,Duplicate of MAT-100252 (PARMESAN GRATED ORGANIC 100G X12); stock split 841+841
+MAT-103437,DUPLICATE,Duplicate of MAT-100658 (UHT MILK ORGANIC 1000ML); stock split 1430+1430
+MAT-103444,DUPLICATE,Duplicate of MAT-100490 (SHORTBREAD COOKIES CLASSIC 350G); stock split 1363+1362
+MAT-103451,DUPLICATE,Duplicate of MAT-101043 (WHOLEGRAIN CRACKERS CLASSIC 500G); stock split 206+205
+MAT-103458,DUPLICATE,Duplicate of MAT-100399 (DARK CHOCOLATE BAR PREMIUM 100G X12); stock split 1261+1260
+MAT-103465,DUPLICATE,Duplicate of MAT-102289 (PARMESAN GRATED PREMIUM 100G); stock split 254+253
+MAT-103472,DUPLICATE,Duplicate of MAT-101638 (COFFEE BEANS 1000G X12); stock split 105+105
+MAT-103479,DUPLICATE,Duplicate of MAT-102219 (ESPRESSO GROUND FAMILY PACK 1000G); stock split 111+110
+MAT-103486,DUPLICATE,Duplicate of MAT-101624 (COFFEE BEANS ORGANIC 500G X12); stock split 278+277
+MAT-103493,DUPLICATE,Duplicate of MAT-103227 (PENNE RIGATE 1000G X12); stock split 352+352
+MAT-103500,DUPLICATE,Duplicate of MAT-102513 (PRALINE BOX PREMIUM 200G); stock split 243+242
+MAT-102233,MISSING_WEIGHT,Gross_Weight_KG missing
+MAT-101764,MISSING_WEIGHT,Gross_Weight_KG missing
+MAT-103171,MISSING_WEIGHT,Gross_Weight_KG missing
+MAT-101155,MISSING_WEIGHT,Gross_Weight_KG missing
+MAT-100070,MISSING_WEIGHT,Gross_Weight_KG missing
+MAT-100546,MISSING_WEIGHT,Gross_Weight_KG missing
+MAT-100182,MISSING_WEIGHT,Gross_Weight_KG missing
+MAT-101918,MISSING_WEIGHT,Gross_Weight_KG missing
+MAT-100084,MISSING_WEIGHT,Gross_Weight_KG missing
+MAT-100672,MISSING_WEIGHT,Gross_Weight_KG missing
+MAT-100371,MISSING_WEIGHT,Gross_Weight_KG missing
+MAT-101015,MISSING_WEIGHT,Gross_Weight_KG missing
+MAT-103185,MISSING_WEIGHT,Gross_Weight_KG missing
+MAT-100455,MISSING_WEIGHT,Gross_Weight_KG missing
+MAT-102569,MISSING_WEIGHT,Gross_Weight_KG missing
+MAT-101575,MISSING_WEIGHT,Gross_Weight_KG missing
+MAT-102611,MISSING_WEIGHT,Gross_Weight_KG missing
+MAT-100035,MISSING_WEIGHT,Gross_Weight_KG missing
+MAT-100840,MISSING_WEIGHT,Gross_Weight_KG missing
+MAT-100329,MISSING_WEIGHT,Gross_Weight_KG missing
+MAT-103045,MISSING_PRICE,Price_EUR missing
+MAT-100056,MISSING_PRICE,Price_EUR missing
+MAT-101771,MISSING_PRICE,Price_EUR missing
+MAT-100784,MISSING_PRICE,Price_EUR missing
+MAT-101232,MISSING_PRICE,Price_EUR missing
+MAT-101512,MISSING_PRICE,Price_EUR missing
+MAT-101120,MISSING_PRICE,Price_EUR missing
+MAT-102821,MISSING_PRICE,Price_EUR missing
+MAT-103269,MISSING_PRICE,Price_EUR missing
+MAT-101792,MISSING_PRICE,Price_EUR missing
+MAT-101337,MISSING_PRICE,Price_EUR missing
+MAT-101666,MISSING_PRICE,Price_EUR missing
+MAT-102499,MISSING_PRICE,Price_EUR missing
+MAT-102842,MISSING_PRICE,Price_EUR missing
+MAT-100119,MISSING_PRICE,Price_EUR missing
+MAT-101190,MISSING_SUPPLIER,Supplier missing
+MAT-100294,MISSING_SUPPLIER,Supplier missing
+MAT-102695,MISSING_SUPPLIER,Supplier missing
+MAT-100525,MISSING_SUPPLIER,Supplier missing
+MAT-100203,MISSING_SUPPLIER,Supplier missing
+MAT-100959,MISSING_SUPPLIER,Supplier missing
+MAT-102786,MISSING_SUPPLIER,Supplier missing
+MAT-101407,MISSING_SUPPLIER,Supplier missing
+MAT-100259,MISSING_SUPPLIER,Supplier missing
+MAT-101953,MISSING_SUPPLIER,Supplier missing
+MAT-101687,MISSING_SUPPLIER,Supplier missing
+MAT-100651,MISSING_SUPPLIER,Supplier missing
+MAT-100693,MISSING_LEAD_TIME,Lead_Time_Days missing
+MAT-100903,MISSING_LEAD_TIME,Lead_Time_Days missing
+MAT-101372,MISSING_LEAD_TIME,Lead_Time_Days missing
+MAT-100049,MISSING_LEAD_TIME,Lead_Time_Days missing
+MAT-100441,MISSING_LEAD_TIME,Lead_Time_Days missing
+MAT-102562,MISSING_LEAD_TIME,Lead_Time_Days missing
+MAT-100896,MISSING_LEAD_TIME,Lead_Time_Days missing
+MAT-101386,MISSING_LEAD_TIME,Lead_Time_Days missing
+MAT-101589,MISSING_LEAD_TIME,Lead_Time_Days missing
+MAT-100889,MISSING_LEAD_TIME,Lead_Time_Days missing
+MAT-102646,MISSING_LEAD_TIME,Lead_Time_Days missing
+MAT-100126,MISSING_LEAD_TIME,Lead_Time_Days missing
+MAT-100714,MISSING_REORDER_POINT,Reorder_Point missing
+MAT-101652,MISSING_REORDER_POINT,Reorder_Point missing
+MAT-102639,MISSING_REORDER_POINT,Reorder_Point missing
+MAT-100343,MISSING_REORDER_POINT,Reorder_Point missing
+MAT-101869,MISSING_REORDER_POINT,Reorder_Point missing
+MAT-102387,MISSING_REORDER_POINT,Reorder_Point missing
+MAT-100749,MISSING_REORDER_POINT,Reorder_Point missing
+MAT-101701,MISSING_REORDER_POINT,Reorder_Point missing
+MAT-101400,MISSING_REORDER_POINT,Reorder_Point missing
+MAT-102443,MISSING_REORDER_POINT,Reorder_Point missing
+MAT-103248,MISSING_REORDER_POINT,Reorder_Point missing
+MAT-101162,MISSING_REORDER_POINT,Reorder_Point missing
+MAT-100574,MISSING_REORDER_POINT,Reorder_Point missing
+MAT-102261,MISSING_REORDER_POINT,Reorder_Point missing
+MAT-100154,MISSING_REORDER_POINT,Reorder_Point missing
+MAT-101974,MISSING_REORDER_POINT,Reorder_Point missing
+MAT-102653,MISSING_REORDER_POINT,Reorder_Point missing
+MAT-102723,MISSING_REORDER_POINT,Reorder_Point missing
+MAT-100910,MISSING_REORDER_POINT,Reorder_Point missing
+MAT-101729,MISSING_REORDER_POINT,Reorder_Point missing
+MAT-103122,MISSING_REORDER_POINT,Reorder_Point missing
+MAT-101071,MISSING_REORDER_POINT,Reorder_Point missing
+MAT-103206,MISSING_REORDER_POINT,Reorder_Point missing
+MAT-101295,MISSING_REORDER_POINT,Reorder_Point missing
+MAT-100189,MISSING_REORDER_POINT,Reorder_Point missing
+MAT-102394,MISSING_SHELF_LIFE,Shelf_Life_Days missing
+MAT-102919,MISSING_SHELF_LIFE,Shelf_Life_Days missing
+MAT-100406,MISSING_SHELF_LIFE,Shelf_Life_Days missing
+MAT-100847,MISSING_SHELF_LIFE,Shelf_Life_Days missing
+MAT-102275,MISSING_SHELF_LIFE,Shelf_Life_Days missing
+MAT-101561,MISSING_SHELF_LIFE,Shelf_Life_Days missing
+MAT-101169,MISSING_SHELF_LIFE,Shelf_Life_Days missing
+MAT-102933,MISSING_SHELF_LIFE,Shelf_Life_Days missing
+MAT-100602,MISSING_SHELF_LIFE,Shelf_Life_Days missing
+MAT-100994,MISSING_SHELF_LIFE,Shelf_Life_Days missing
+MAT-102100,UNIT_FORMAT,Base_Unit 'EA' should be PC
+MAT-100434,UNIT_FORMAT,Base_Unit 'pc' should be PC
+MAT-101421,UNIT_FORMAT,Base_Unit 'PCS' should be PC
+MAT-100875,UNIT_FORMAT,Base_Unit 'pieces' should be PC
+MAT-102961,UNIT_FORMAT,Base_Unit 'pcs' should be PC
+MAT-102982,UNIT_FORMAT,Base_Unit 'pc' should be PC
+MAT-102086,UNIT_FORMAT,Base_Unit 'pc' should be PC
+MAT-101708,UNIT_FORMAT,Base_Unit 'EA' should be PC
+MAT-102142,UNIT_FORMAT,Base_Unit 'pcs' should be PC
+MAT-100560,UNIT_FORMAT,Base_Unit 'PCS' should be PC
+MAT-102884,UNIT_FORMAT,Base_Unit 'pieces' should be PC
+MAT-100322,UNIT_FORMAT,Base_Unit 'PCS' should be PC
+MAT-102709,UNIT_FORMAT,Base_Unit 'EA' should be PC
+MAT-100567,UNIT_FORMAT,Base_Unit 'pcs' should be PC
+MAT-102877,UNIT_FORMAT,Base_Unit 'pieces' should be PC
+MAT-102947,UNIT_FORMAT,Base_Unit 'Pz' should be PC
+MAT-103108,UNIT_FORMAT,Base_Unit 'Pz' should be PC
+MAT-101218,UNIT_FORMAT,Base_Unit 'pieces' should be PC
+MAT-102247,UNIT_FORMAT,Base_Unit 'Pz' should be PC
+MAT-100217,UNIT_FORMAT,Base_Unit 'EA' should be PC
+MAT-102527,UNIT_FORMAT,Base_Unit 'EA' should be PC
+MAT-101281,UNIT_FORMAT,Base_Unit 'EA' should be PC
+MAT-100553,UNIT_FORMAT,Base_Unit 'pieces' should be PC
+MAT-101925,UNIT_FORMAT,Base_Unit 'PCS' should be PC
+MAT-100385,UNIT_FORMAT,Base_Unit 'PCS' should be PC
+MAT-102989,UNIT_FORMAT,Base_Unit 'pcs' should be PC
+MAT-101750,UNIT_FORMAT,Base_Unit 'PCS' should be PC
+MAT-102954,UNIT_FORMAT,Base_Unit 'PCS' should be PC
+MAT-101141,UNIT_FORMAT,Base_Unit 'pcs' should be PC
+MAT-102002,UNIT_FORMAT,Base_Unit 'pc' should be PC
+MAT-101246,UNIT_FORMAT,Base_Unit 'pc' should be PC
+MAT-102975,UNIT_FORMAT,Base_Unit 'pieces' should be PC
+MAT-102751,UNIT_FORMAT,Base_Unit 'pc' should be PC
+MAT-100077,UNIT_FORMAT,Base_Unit 'pc' should be PC
+MAT-101358,UNIT_FORMAT,Base_Unit 'pc' should be PC
+MAT-101288,UNIT_FORMAT,Base_Unit 'PCS' should be PC
+MAT-100483,UNIT_FORMAT,Base_Unit 'pc' should be PC
+MAT-103276,UNIT_FORMAT,Base_Unit 'PCS' should be PC
+MAT-100147,UNIT_FORMAT,Base_Unit 'PCS' should be PC
+MAT-101743,UNIT_FORMAT,Base_Unit 'EA' should be PC
+MAT-102205,EXTRA_SPACES,Leading/trailing spaces in description
+MAT-102009,EXTRA_SPACES,Leading/trailing spaces in description
+MAT-101057,EXTRA_SPACES,Leading/trailing spaces in description
+MAT-101946,EXTRA_SPACES,Leading/trailing spaces in description
+MAT-101757,EXTRA_SPACES,Leading/trailing spaces in description
+MAT-100686,EXTRA_SPACES,Leading/trailing spaces in description
+MAT-102037,EXTRA_SPACES,Leading/trailing spaces in description
+MAT-103017,EXTRA_SPACES,Leading/trailing spaces in description
+MAT-102772,EXTRA_SPACES,Leading/trailing spaces in description
+MAT-101253,EXTRA_SPACES,Leading/trailing spaces in description
+MAT-102590,EXTRA_SPACES,Leading/trailing spaces in description
+MAT-101680,EXTRA_SPACES,Leading/trailing spaces in description
+MAT-100987,EXTRA_SPACES,Leading/trailing spaces in description
+MAT-101988,EXTRA_SPACES,Leading/trailing spaces in description
+MAT-100581,EXTRA_SPACES,Leading/trailing spaces in description
+MAT-103157,EXTRA_SPACES,Leading/trailing spaces in description
+MAT-101904,EXTRA_SPACES,Leading/trailing spaces in description
+MAT-102359,EXTRA_SPACES,Leading/trailing spaces in description
+MAT-101617,EXTRA_SPACES,Leading/trailing spaces in description
+MAT-101064,EXTRA_SPACES,Leading/trailing spaces in description
+MAT-100945,EXTRA_SPACES,Leading/trailing spaces in description
+MAT-102121,EXTRA_SPACES,Leading/trailing spaces in description
+MAT-101316,EXTRA_SPACES,Leading/trailing spaces in description
+MAT-101631,EXTRA_SPACES,Leading/trailing spaces in description
+MAT-100007,EXTRA_SPACES,Leading/trailing spaces in description
+MAT-101820,EXTRA_SPACES,Leading/trailing spaces in description
+MAT-101365,EXTRA_SPACES,Leading/trailing spaces in description
+MAT-100665,EXTRA_SPACES,Leading/trailing spaces in description
+MAT-103052,EXTRA_SPACES,Leading/trailing spaces in description
+MAT-101309,EXTRA_SPACES,Leading/trailing spaces in description
+MAT-103290,WEIGHT_LOGIC,Gross weight lower than net weight
+MAT-103164,WEIGHT_LOGIC,Gross weight lower than net weight
+MAT-100231,WEIGHT_LOGIC,Gross weight lower than net weight
+MAT-101393,WEIGHT_LOGIC,Gross weight lower than net weight
+MAT-102107,WEIGHT_LOGIC,Gross weight lower than net weight
+MAT-101883,WEIGHT_LOGIC,Gross weight lower than net weight
+MAT-101785,WEIGHT_LOGIC,Gross weight lower than net weight
+MAT-102268,WEIGHT_LOGIC,Gross weight lower than net weight
+MAT-103003,WEIGHT_LOGIC,Gross weight lower than net weight
+MAT-102072,WEIGHT_LOGIC,Gross weight lower than net weight
+MAT-101470,INVALID_EAN,EAN check digit wrong
+MAT-102576,INVALID_EAN,EAN check digit wrong
+MAT-103129,INVALID_EAN,EAN check digit wrong
+MAT-100350,INVALID_EAN,EAN check digit wrong
+MAT-100245,INVALID_EAN,EAN check digit wrong
+MAT-100161,INVALID_EAN,EAN check digit wrong
+MAT-100469,INVALID_EAN,EAN check digit wrong
+MAT-100644,INVALID_EAN,EAN check digit wrong
+MAT-102849,INVALID_EAN,EAN check digit wrong
+MAT-100728,INVALID_EAN,EAN check digit wrong
+MAT-102254,INVALID_EAN,EAN check digit wrong
+MAT-102401,INVALID_EAN,EAN check digit wrong
+MAT-101841,INVALID_EAN,EAN check digit wrong
+MAT-103038,INVALID_EAN,EAN check digit wrong
+MAT-100063,INVALID_EAN,EAN check digit wrong
+MAT-101029,NEGATIVE_STOCK,Stock is negative
+MAT-103283,NEGATIVE_STOCK,Stock is negative
+MAT-101505,NEGATIVE_STOCK,Stock is negative
+MAT-100700,NEGATIVE_STOCK,Stock is negative
+MAT-101183,NEGATIVE_STOCK,Stock is negative
+MAT-100882,NEGATIVE_STOCK,Stock is negative
+MAT-102310,PRICE_OUTLIER,Price ~100x too high (decimal error)
+MAT-102597,PRICE_OUTLIER,Price ~100x too high (decimal error)
+MAT-101260,PRICE_OUTLIER,Price ~100x too high (decimal error)
+MAT-102135,PRICE_OUTLIER,Price ~100x too high (decimal error)
+MAT-100462,PRICE_OUTLIER,Price ~100x too high (decimal error)
+MAT-100091,PRICE_OUTLIER,Price ~100x too high (decimal error)
+MAT-103150,PRICE_OUTLIER,Price ~100x too high (decimal error)
+MAT-101848,PRICE_OUTLIER,Price ~100x too high (decimal error)
